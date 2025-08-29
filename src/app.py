@@ -1,59 +1,42 @@
-# core library imports
-import json
-import logging
-import os
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+import uvicorn
 
-# external library imports
-import boto3
+# Create FastAPI app instance
+app = FastAPI(
+    title="LLM Query Engine API",
+    description="A REST API for LLM query processing",
+    version="1.0.0"
+)
 
-# local imports
-# None
+# Add CORS middleware for cross-origin requests
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],  # Configure this based on your needs
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
-# create local logging stream to STDOUT, so it can be collected in cloudwatch
-logger = logging.getLogger("{{lambda-python-template.project-name}}")
-logger.setLevel(logging.DEBUG)
-logger.addHandler(logging.StreamHandler())
-logger.propagate = False
+# Hello World endpoint
+@app.get("/")
+async def hello_world():
+    """Simple hello world endpoint"""
+    return {"message": "Hello World!"}
 
-
-# default handler, the AWS Lambda function points to this function.
-def handler(event, context):
-    if event is None and context is None:
-        logger.debug("Running in local mode")
-
-    bucket_name = os.environ["S3_BUCKET_NAME"]
-    object_name = (
-        "machine_learning_event_data/Machine_Learning_Event_Data__jsonpath.json"
-    )
-
-    object = get_s3_object(bucket_name=bucket_name, object_name=object_name)
-
-    mapping = json.loads(object)
-
-    response = construct_response({"ml-events-handler-json-mapping": mapping})
-
-    # function must return something JSON-serialisable
-    return {"status": 200, "body": response}
-
-
-def get_s3_object(bucket_name: str, object_name: str) -> dict:
-
-    s3 = boto3.resource("s3")
-
-    logger.info(f"Getting s3://{bucket_name}/{object_name}")
-    s3_object = s3.Object(bucket_name=bucket_name, key=object_name)
-
-    return s3_object.get()["Body"].read()
-
-
-def construct_response(response_args: dict) -> dict:
+@app.post("/query")
+async def process_query(query: dict):
     return {
-        "Welcome to the data squad lamda python template": "Enjoy your stay",
-        **response_args,
+        "status": "success",
+        "query": query,
+        "message": "Query processing endpoint - implement your logic here"
     }
 
-
-# running mode for local testing, if the event or context is required.
-# the variables can be built within a seperate function.
+# Run the application
 if __name__ == "__main__":
-    print(handler(None, None))
+    uvicorn.run(
+        "app:app",
+        host="0.0.0.0",
+        port=8000,
+        reload=True
+    )
