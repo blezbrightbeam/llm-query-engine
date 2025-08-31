@@ -7,7 +7,7 @@ version_files = [
 ]
 
 [tool.poetry]
-name = "{{lambda-python-template.project-name}}"
+name = "LLM-Query-Engine"
 version = "0.3.0"
 description = "{{lambda-python-template.project-description}}"
 authors = ["Data Squad <data.squad@zuto.com>"]

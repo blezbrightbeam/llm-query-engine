@@ -1,0 +1,43 @@
+research_task:
+  description: >
+    Conduct thorough research on the given topic: {topic}
+    
+    Your research should include:
+    - Current trends and developments
+    - Key statistics and data points
+    - Expert opinions and analysis
+    - Credible sources and references
+    - Historical context where relevant
+    
+    Focus on finding the most recent and authoritative information available.
+    Ensure all sources are credible and properly cited.
+  expected_output: >
+    A comprehensive research report containing:
+    - Executive summary of key findings
+    - Detailed analysis with supporting data
+    - List of credible sources with citations
+    - Recent trends and developments
+    - Statistical data and metrics where available
+  agent: researcher
+
+analysis_task:
+  description: >
+    Analyze the research findings and provide strategic insights.
+    
+    Based on the research findings from the previous task, provide analysis including:
+    - Key patterns and trends identified
+    - Strategic implications and opportunities
+    - Risk assessment and considerations
+    - Actionable recommendations
+    - Future outlook and predictions
+    
+    Provide clear, data-driven insights that can inform decision-making.
+  expected_output: >
+    A strategic analysis report containing:
+    - Executive summary of key insights
+    - Detailed trend analysis with supporting evidence
+    - Risk assessment and mitigation strategies
+    - Specific, actionable recommendations
+    - Strategic implications and next steps
+  agent: analyst
+  context: [research_task]
